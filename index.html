@@ -10,311 +10,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  tailwind.config = {
-    theme: { extend: {
-      fontFamily: { sans: ['Tajawal', 'sans-serif'] },
-      colors: {
-        ink: '#050505',
-        panel: '#0f1218',
-        royal: '#1e4fd8',
-        gold: '#d4a62a'
-      }
-    } }
-  }
+tailwind.config={theme:{extend:{fontFamily:{sans:['Tajawal','sans-serif']},colors:{ink:'#050505',panel:'#0f1218',royal:'#1e4fd8',gold:'#d4a62a'}}}};
 </script>
 <style>
-  body { font-family: 'Tajawal', sans-serif; background:#050505; color:#f4f4f2; }
-  .stitches {
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M6 8c4 0 6 4 6 8s-2 8-6 12M18 8c4 0 6 4 6 8s-2 8-6 12M30 8c4 0 6 4 6 8s-2 8-6 12' fill='none' stroke='%23d4a62a' stroke-width='1.6' stroke-linecap='round' opacity='.22'/%3E%3C/svg%3E");
-  }
-  .btn-gold { background:#d4a62a; color:#050505; font-weight:800; transition:transform .15s, background .15s; }
-  .btn-gold:hover { background:#e6b93a; }
-  .btn-gold:active { transform:scale(.97); }
-  .btn-blue { background:#1e4fd8; color:#fff; font-weight:700; transition:transform .15s, background .15s; }
-  .btn-blue:hover { background:#2a5ce8; }
-  .btn-blue:active { transform:scale(.97); }
-  .field { width:100%; background:#050505; border:1px solid #2a3140; border-radius:.75rem; padding:.7rem .9rem; color:#fff; font-size:1rem; }
-  .field:focus { outline:2px solid #d4a62a; outline-offset:1px; }
-  :focus-visible { outline:2px solid #d4a62a; outline-offset:2px; }
-  .modal-pop { animation: pop .22s ease-out; }
-  @keyframes pop { from { transform:translateY(24px); opacity:0; } to { transform:none; opacity:1; } }
-  @media (prefers-reduced-motion: reduce) { .modal-pop { animation:none; } }
-  .no-scroll { overflow:hidden; }
+body{font-family:'Tajawal',sans-serif;background:#050505;color:#f4f4f2}.stitches{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M6 8c4 0 6 4 6 8s-2 8-6 12M18 8c4 0 6 4 6 8s-2 8-6 12M30 8c4 0 6 4 6 8s-2 8-6 12' fill='none' stroke='%23d4a62a' stroke-width='1.6' stroke-linecap='round' opacity='.22'/%3E%3C/svg%3E")}.btn-gold{background:#d4a62a;color:#050505;font-weight:800}.btn-gold:hover{background:#e6b93a}.field{width:100%;background:#050505;border:1px solid #2a3140;border-radius:.75rem;padding:.7rem .9rem;color:#fff;font-size:1rem}.field:focus,:focus-visible{outline:2px solid #d4a62a;outline-offset:2px}.no-scroll{overflow:hidden}
 </style>
 </head>
 <body class="min-h-screen">
-
-<!-- ======================= الشريط العلوي ======================= -->
-<header class="sticky top-0 z-40 bg-ink/95 backdrop-blur border-b border-gold/30">
-  <div class="max-w-6xl mx-auto flex items-center justify-between px-4 h-16">
-    <a href="#top" class="text-xl font-extrabold tracking-wide text-gold" dir="ltr">MANOU <span class="text-royal">STORE</span></a>
-    <button id="cartBtn" class="relative p-2 rounded-xl border border-gold/40 hover:bg-white/5" aria-label="سلة المشتريات">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 1.9-1.4L21 8H6.2M10 20.5a.5.5 0 1 0 0 .01M17 20.5a.5.5 0 1 0 0 .01"/></svg>
-      <span id="cartCount" class="absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1 rounded-full bg-royal text-white text-xs font-bold flex items-center justify-center">0</span>
-    </button>
-  </div>
-</header>
-
+<header class="sticky top-0 z-40 bg-ink/95 backdrop-blur border-b border-gold/30"><div class="max-w-6xl mx-auto flex items-center justify-between px-4 h-16"><a href="#top" class="text-xl font-extrabold tracking-wide text-gold" dir="ltr">MANOU <span class="text-royal">STORE</span></a><button id="cartBtn" class="relative p-2 rounded-xl border border-gold/40" aria-label="سلة المشتريات"><span class="text-gold text-xl">🛒</span><span id="cartCount" class="absolute -top-1.5 -left-1.5 min-w-5 h-5 px-1 rounded-full bg-royal text-white text-xs font-bold flex items-center justify-center">0</span></button></div></header>
 <main id="top">
-<section class="stitches relative overflow-hidden" style="background-color:#0a1330;">
-  <div class="absolute inset-0 bg-gradient-to-b from-ink/20 via-transparent to-ink"></div>
-  <div class="relative max-w-6xl mx-auto px-5 py-16 sm:py-24">
-    <p class="text-gold font-bold mb-3">مصنوع بالخيط، غرزة بغرزة</p>
-    <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight max-w-2xl">قطع كروشيه تُنسج بيد صانعة<br>وتصلك حتى باب بيتك</h1>
-    <p class="mt-5 text-gray-300 max-w-lg text-lg leading-relaxed">ملابس وإكسسوارات يدوية بتصاميم فريدة. اطلب الآن، وتدفع عند الاستلام.</p>
-    <a href="#products" class="btn-gold inline-block mt-8 px-8 py-3.5 rounded-xl text-lg">تصفّح المنتجات</a>
-  </div>
-</section>
-
-<section id="products" class="max-w-6xl mx-auto px-4 py-12">
-  <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">منتجاتنا</h2>
-  <p class="text-gray-400 mb-8">كل قطعة تُصنع بالطلب، والتحضير يستغرق بضعة أيام.</p>
-  <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
-</section>
-
-<section class="border-y border-gold/20 bg-panel">
-  <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-6 text-center">
-    <div><p class="text-gold font-extrabold text-lg">صناعة يدوية 100%</p><p class="text-gray-400 text-sm mt-1">خيوط ناعمة وتشطيب دقيق</p></div>
-    <div><p class="text-gold font-extrabold text-lg">توصيل إلى 58 ولاية</p><p class="text-gray-400 text-sm mt-1">للمنزل أو للمكتب</p></div>
-    <div><p class="text-gold font-extrabold text-lg">الدفع عند الاستلام</p><p class="text-gray-400 text-sm mt-1">نتصل بك لتأكيد الطلب</p></div>
-  </div>
-</section>
+<section class="stitches relative overflow-hidden" style="background-color:#0a1330"><div class="absolute inset-0 bg-gradient-to-b from-ink/20 via-transparent to-ink"></div><div class="relative max-w-6xl mx-auto px-5 py-16 sm:py-24"><p class="text-gold font-bold mb-3">مصنوع بالخيط، غرزة بغرزة</p><h1 class="text-4xl sm:text-6xl font-extrabold leading-tight max-w-2xl">قطع كروشيه تُنسج بيد صانعة<br>وتصلك حتى باب بيتك</h1><p class="mt-5 text-gray-300 max-w-lg text-lg leading-relaxed">ملابس وإكسسوارات يدوية بتصاميم فريدة. اطلب الآن، وتدفع عند الاستلام.</p><a href="#products" class="btn-gold inline-block mt-8 px-8 py-3.5 rounded-xl text-lg">تصفّح المنتجات</a></div></section>
+<section id="products" class="max-w-6xl mx-auto px-4 py-12"><h2 class="text-2xl sm:text-3xl font-extrabold mb-1">منتجاتنا</h2><p class="text-gray-400 mb-8">كل قطعة تُصنع بالطلب، والتحضير يستغرق بضعة أيام.</p><div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div></section>
+<section class="border-y border-gold/20 bg-panel"><div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-6 text-center"><div><p class="text-gold font-extrabold text-lg">صناعة يدوية 100%</p><p class="text-gray-400 text-sm mt-1">خيوط ناعمة وتشطيب دقيق</p></div><div><p class="text-gold font-extrabold text-lg">توصيل إلى 58 ولاية</p><p class="text-gray-400 text-sm mt-1">للمنزل أو للمكتب</p></div><div><p class="text-gold font-extrabold text-lg">الدفع عند الاستلام</p><p class="text-gray-400 text-sm mt-1">نتصل بك لتأكيد الطلب</p></div></div></section>
 </main>
-
-<footer class="max-w-6xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
-  <span dir="ltr">© MANOU STORE</span> — جميع الحقوق محفوظة
-</footer>
-
-<div id="cartOverlay" class="fixed inset-0 z-50 bg-black/70 hidden">
-  <aside class="absolute top-0 bottom-0 right-0 w-full max-w-md bg-panel border-l border-gold/30 flex flex-col modal-pop" role="dialog" aria-label="السلة">
-    <div class="flex items-center justify-between p-4 border-b border-white/10">
-      <h3 class="text-xl font-extrabold">سلة المشتريات</h3>
-      <button data-close="cart" class="p-2 text-2xl leading-none text-gray-400 hover:text-white" aria-label="إغلاق">&times;</button>
-    </div>
-    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-    <div class="p-4 border-t border-white/10">
-      <div class="flex justify-between mb-3 font-bold"><span>المجموع</span><span id="cartTotal" class="text-gold"></span></div>
-      <button id="checkoutBtn" class="btn-gold w-full py-3 rounded-xl text-lg">إتمام الطلب</button>
-    </div>
-  </aside>
-</div>
-
-<div id="orderOverlay" class="fixed inset-0 z-50 bg-black/70 hidden items-end sm:items-center justify-center">
-  <div class="bg-panel w-full sm:max-w-lg max-h-[94vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-gold/30 modal-pop" role="dialog" aria-label="نموذج الطلب">
-    <div class="flex items-center justify-between p-4 border-b border-white/10 sticky top-0 bg-panel z-10">
-      <h3 class="text-xl font-extrabold">طلب سريع</h3>
-      <button data-close="order" class="p-2 text-2xl leading-none text-gray-400 hover:text-white" aria-label="إغلاق">&times;</button>
-    </div>
-    <form id="orderForm" class="p-4 space-y-4" novalidate>
-      <div id="orderSummary" class="rounded-xl bg-ink border border-royal/50 p-3 text-sm space-y-1"></div>
-
-      <div>
-        <label class="block mb-1 font-medium" for="fName">الاسم الكامل</label>
-        <input id="fName" class="field" type="text" autocomplete="name" placeholder="مثال: محمد بن علي" required>
-      </div>
-      <div>
-        <label class="block mb-1 font-medium" for="fPhone">رقم الهاتف</label>
-        <input id="fPhone" class="field" type="tel" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="tel" placeholder="0550 00 00 00" required>
-      </div>
-      <div>
-        <label class="block mb-1 font-medium" for="fWilaya">الولاية</label>
-        <select id="fWilaya" class="field" required><option value="">اختر الولاية</option></select>
-      </div>
-      <div>
-        <label class="block mb-1 font-medium" for="fCommune">البلدية</label>
-        <input id="fCommune" class="field" type="text" placeholder="اسم البلدية" required>
-      </div>
-      <fieldset>
-        <legend class="mb-2 font-medium">نوع التوصيل</legend>
-        <div class="grid grid-cols-2 gap-3">
-          <label class="cursor-pointer"><input type="radio" name="delivery" value="home" class="peer sr-only" checked>
-            <span class="block text-center rounded-xl border border-[#2a3140] py-3 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-gold">للمنزل</span></label>
-          <label class="cursor-pointer"><input type="radio" name="delivery" value="office" class="peer sr-only">
-            <span class="block text-center rounded-xl border border-[#2a3140] py-3 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-gold">للمكتب</span></label>
-        </div>
-      </fieldset>
-
-      <p id="formError" class="hidden text-red-400 text-sm"></p>
-      <div class="flex justify-between font-extrabold text-lg pt-1"><span>الإجمالي مع التوصيل</span><span id="orderTotal" class="text-gold"></span></div>
-      <button id="submitBtn" type="submit" class="btn-gold w-full py-3.5 rounded-xl text-lg disabled:opacity-60">تأكيد الطلب</button>
-    </form>
-  </div>
-</div>
-
-<div id="thankOverlay" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-5">
-  <div class="modal-pop bg-panel border border-gold/40 rounded-3xl max-w-sm w-full p-7 text-center" role="alertdialog" aria-label="تم تسجيل الطلب">
-    <div class="mx-auto w-16 h-16 rounded-full bg-royal flex items-center justify-center mb-4">
-      <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-    </div>
-    <h3 class="text-2xl font-extrabold text-gold mb-2">شكراً لك!</h3>
-    <p class="text-lg leading-relaxed">سنتصل بك قريباً لتأكيد طلبيتك.</p>
-    <button data-close="thank" class="btn-gold mt-6 w-full py-3 rounded-xl">حسناً</button>
-  </div>
-</div>
-
+<footer class="max-w-6xl mx-auto px-4 py-8 text-center text-gray-500 text-sm"><span dir="ltr">© MANOU STORE</span> — جميع الحقوق محفوظة</footer>
+<div id="cartOverlay" class="fixed inset-0 z-50 bg-black/70 hidden"><aside class="absolute top-0 bottom-0 right-0 w-full max-w-md bg-panel border-l border-gold/30 flex flex-col"><div class="flex items-center justify-between p-4 border-b border-white/10"><h3 class="text-xl font-extrabold">سلة المشتريات</h3><button data-close="cart" class="p-2 text-2xl text-gray-400" aria-label="إغلاق">&times;</button></div><div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div><div class="p-4 border-t border-white/10"><div class="flex justify-between mb-3 font-bold"><span>المجموع</span><span id="cartTotal" class="text-gold"></span></div><button id="checkoutBtn" class="btn-gold w-full py-3 rounded-xl text-lg">إتمام الطلب</button></div></aside></div>
+<div id="orderOverlay" class="fixed inset-0 z-50 bg-black/70 hidden items-end sm:items-center justify-center"><div class="bg-panel w-full sm:max-w-lg max-h-[94vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-gold/30"><div class="flex items-center justify-between p-4 border-b border-white/10 sticky top-0 bg-panel"><h3 class="text-xl font-extrabold">طلب سريع</h3><button data-close="order" class="p-2 text-2xl text-gray-400" aria-label="إغلاق">&times;</button></div><form id="orderForm" class="p-4 space-y-4" novalidate><div id="orderSummary" class="rounded-xl bg-ink border border-royal/50 p-3 text-sm space-y-1"></div><div><label class="block mb-1" for="fName">الاسم الكامل</label><input id="fName" class="field" autocomplete="name" required></div><div><label class="block mb-1" for="fPhone">رقم الهاتف</label><input id="fPhone" class="field" type="tel" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="0550 00 00 00" autocomplete="tel" required></div><div><label class="block mb-1" for="fWilaya">الولاية</label><select id="fWilaya" class="field" required><option value="">اختر الولاية</option></select></div><div><label class="block mb-1" for="fCommune">البلدية</label><input id="fCommune" class="field" required></div><fieldset><legend class="mb-2">نوع التوصيل</legend><div class="grid grid-cols-2 gap-3"><label><input type="radio" name="delivery" value="home" checked> للمنزل</label><label><input type="radio" name="delivery" value="office"> للمكتب</label></div></fieldset><p id="formError" class="hidden text-red-400 text-sm"></p><div class="flex justify-between font-extrabold text-lg"><span>الإجمالي مع التوصيل</span><span id="orderTotal" class="text-gold"></span></div><button id="submitBtn" type="submit" class="btn-gold w-full py-3.5 rounded-xl text-lg">تأكيد الطلب</button></form></div></div>
+<div id="thankOverlay" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-5"><div class="bg-panel border border-gold/40 rounded-3xl max-w-sm w-full p-7 text-center"><h3 class="text-2xl font-extrabold text-gold mb-2">شكراً لك!</h3><p class="text-lg">سنتصل بك قريباً لتأكيد طلبيتك.</p><button data-close="thank" class="btn-gold mt-6 w-full py-3 rounded-xl">حسناً</button></div></div>
 <script>
-const SHEETDB_URL = "https://sheetdb.io/api/v1/191a0gk1to3dw";
-const DELIVERY_FEE = { home: 600, office: 400 };
-
-const PRODUCTS = [
-  { id: 1, name: "حقيبة كروشيه يدوية",  price: 2500, image: "https://placehold.co/600x600/0a1330/d4a62a?text=Bag" },
-  { id: 2, name: "سترة صوفية بالكروشيه", price: 6800, image: "https://placehold.co/600x600/0a1330/d4a62a?text=Cardigan" },
-  { id: 3, name: "قبعة شتوية مطرزة",     price: 1800, image: "https://placehold.co/600x600/0a1330/d4a62a?text=Hat" },
-  { id: 4, name: "وشاح ناعم بالخيط",     price: 2200, image: "https://placehold.co/600x600/0a1330/d4a62a?text=Scarf" }
-];
-
-const WILAYAS = ["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - عين صالح","54 - عين قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"];
-
-const $ = (s) => document.querySelector(s);
-const fmt = (n) => n.toLocaleString("en-US") + " د.ج";
-let cart = [];
-let orderFromCart = false;
-let orderLines = [];
-
-$("#grid").innerHTML = PRODUCTS.map(p => `
-  <article class="bg-panel rounded-2xl overflow-hidden border border-white/10 flex flex-col">
-    <img src="${p.image}" alt="${p.name}" loading="lazy" class="aspect-square w-full object-cover bg-ink">
-    <div class="p-3 flex flex-col gap-2 flex-1">
-      <h3 class="font-bold leading-snug">${p.name}</h3>
-      <p class="text-gold font-extrabold text-lg">${fmt(p.price)}</p>
-      <div class="mt-auto grid gap-2">
-        <button class="btn-gold py-2.5 rounded-xl" data-order="${p.id}">اطلب الآن</button>
-        <button class="border border-royal text-royal hover:bg-royal hover:text-white transition py-2 rounded-xl text-sm font-bold" data-add="${p.id}">أضف إلى السلة</button>
-      </div>
-    </div>
-  </article>`).join("");
-
-$("#fWilaya").insertAdjacentHTML("beforeend", WILAYAS.map(w => `<option value="${w}">${w}</option>`).join(""));
-
-const getP = (id) => PRODUCTS.find(p => p.id === id);
-const open = (el) => { el.classList.remove("hidden"); el.classList.add("flex"); document.body.classList.add("no-scroll"); };
-const close = (el) => { el.classList.add("hidden"); el.classList.remove("flex"); document.body.classList.remove("no-scroll"); };
-
-function renderCart() {
-  const count = cart.reduce((s, i) => s + i.qty, 0);
-  $("#cartCount").textContent = count;
-  const total = cart.reduce((s, i) => s + getP(i.id).price * i.qty, 0);
-  $("#cartTotal").textContent = fmt(total);
-  $("#checkoutBtn").disabled = !count;
-  $("#checkoutBtn").classList.toggle("opacity-40", !count);
-  $("#cartItems").innerHTML = count ? cart.map(i => {
-    const p = getP(i.id);
-    return `<div class="flex gap-3 items-center bg-ink rounded-xl p-2 border border-white/10">
-      <img src="${p.image}" alt="" class="w-16 h-16 rounded-lg object-cover">
-      <div class="flex-1 min-w-0">
-        <p class="font-bold truncate">${p.name}</p>
-        <p class="text-gold text-sm">${fmt(p.price)}</p>
-        <div class="flex items-center gap-2 mt-1">
-          <button class="w-7 h-7 rounded-lg bg-white/10" data-dec="${p.id}" aria-label="إنقاص">−</button>
-          <span class="w-6 text-center">${i.qty}</span>
-          <button class="w-7 h-7 rounded-lg bg-white/10" data-inc="${p.id}" aria-label="زيادة">+</button>
-        </div>
-      </div>
-      <button class="text-gray-400 hover:text-red-400 p-2" data-del="${p.id}" aria-label="حذف">&times;</button>
-    </div>`;
-  }).join("") : `<p class="text-center text-gray-400 py-10">السلة فارغة. أضف قطعة من المنتجات لتبدأ.</p>`;
-}
-
-function changeQty(id, d) {
-  const it = cart.find(i => i.id === id); if (!it) return;
-  it.qty += d; if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
-  renderCart();
-}
-
-function openOrder(lines, fromCart = false) {
-  orderFromCart = fromCart;
-  orderLines = lines;
-  renderOrder();
-  $("#formError").classList.add("hidden");
-  open($("#orderOverlay"));
-}
-
-function currentFee() { return DELIVERY_FEE[document.querySelector('input[name="delivery"]:checked').value]; }
-function renderOrder() {
-  const sub = orderLines.reduce((s, l) => s + l.product.price * l.qty, 0);
-  const fee = currentFee();
-  $("#orderSummary").innerHTML =
-    orderLines.map(l => `<div class="flex justify-between"><span>${l.product.name} × ${l.qty}</span><span>${fmt(l.product.price * l.qty)}</span></div>`).join("") +
-    `<div class="flex justify-between text-gray-400 border-t border-white/10 pt-1 mt-1"><span>التوصيل</span><span>${fee ? fmt(fee) : "مجاني"}</span></div>`;
-  $("#orderTotal").textContent = fmt(sub + fee);
-}
-
-document.addEventListener("click", (e) => {
-  const t = e.target.closest("button, [data-close]"); if (!t) return;
-  if (t.dataset.order) openOrder([{ product: getP(+t.dataset.order), qty: 1 }]);
-  else if (t.dataset.add) {
-    const id = +t.dataset.add, it = cart.find(i => i.id === id);
-    it ? it.qty++ : cart.push({ id, qty: 1 });
-    renderCart();
-    t.textContent = "تمت الإضافة ✓"; setTimeout(() => t.textContent = "أضف إلى السلة", 1200);
-  }
-  else if (t.dataset.inc) changeQty(+t.dataset.inc, 1);
-  else if (t.dataset.dec) changeQty(+t.dataset.dec, -1);
-  else if (t.dataset.del) { cart = cart.filter(i => i.id !== +t.dataset.del); renderCart(); }
-  else if (t.dataset.close === "cart") close($("#cartOverlay"));
-  else if (t.dataset.close === "order") close($("#orderOverlay"));
-  else if (t.dataset.close === "thank") close($("#thankOverlay"));
-  else if (t.id === "cartBtn") open($("#cartOverlay"));
-  else if (t.id === "checkoutBtn" && cart.length) {
-    close($("#cartOverlay"));
-    openOrder(cart.map(i => ({ product: getP(i.id), qty: i.qty })), true);
-  }
-});
-
-["#cartOverlay", "#orderOverlay", "#thankOverlay"].forEach(s => $(s).addEventListener("click", e => { if (e.target === e.currentTarget) close(e.currentTarget); }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { close($("#cartOverlay")); close($("#orderOverlay")); close($("#thankOverlay")); } });
-document.querySelectorAll('input[name="delivery"]').forEach(r => r.addEventListener("change", renderOrder));
-
-$("#orderForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim().replace(/\s/g, "");
-  const wilaya = $("#fWilaya").value, commune = $("#fCommune").value.trim();
-  const delivery = document.querySelector('input[name="delivery"]:checked').value;
-  const err = $("#formError");
-  let msg = "";
-  if (name.length < 3) msg = "اكتب اسمك الكامل.";
-  else if (!/^0[5-7]\d{8}$/.test(phone)) msg = "رقم الهاتف غير صحيح. اكتبه بصيغة 05XXXXXXXX أو 06 أو 07.";
-  else if (!wilaya) msg = "اختر الولاية.";
-  else if (commune.length < 2) msg = "اكتب اسم البلدية.";
-  if (msg) { err.textContent = msg; err.classList.remove("hidden"); return; }
-  err.classList.add("hidden");
-
-  const sub = orderLines.reduce((s, l) => s + l.product.price * l.qty, 0);
-  const fee = DELIVERY_FEE[delivery];
-  const btn = $("#submitBtn");
-  btn.disabled = true; btn.textContent = "جاري إرسال الطلب...";
-
-  try {
-    const res = await fetch(SHEETDB_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: [{
-        date: new Date().toLocaleString("fr-DZ"),
-        name: name,
-        phone: phone,
-        wilaya: wilaya,
-        commune: commune,
-        delivery: delivery === "home" ? "للمنزل" : "للمكتب",
-        products: orderLines.map(l => `${l.product.name} × ${l.qty}`).join(" | "),
-        total: sub + fee
-      }] })
-    });
-    if (!res.ok) throw new Error("send failed");
-  } catch (_) {
-    err.textContent = "تعذّر إرسال الطلب. تحقق من الإنترنت وحاول مرة أخرى.";
-    err.classList.remove("hidden");
-    btn.disabled = false; btn.textContent = "تأكيد الطلب";
-    return;
-  }
-
-  if (orderFromCart) { cart = []; renderCart(); }
-  $("#orderForm").reset();
-  btn.disabled = false; btn.textContent = "تأكيد الطلب";
-  close($("#orderOverlay"));
-  open($("#thankOverlay"));
-});
-
+const SHEETDB_URL="https://sheetdb.io/api/v1/191a0gk1to3dw";
+const DELIVERY_FEE={home:600,office:400};
+const PRODUCTS=[{id:1,name:"حقيبة كروشيه يدوية",price:2500,image:"https://placehold.co/600x600/0a1330/d4a62a?text=Bag"},{id:2,name:"سترة صوفية بالكروشيه",price:6800,image:"https://placehold.co/600x600/0a1330/d4a62a?text=Cardigan"},{id:3,name:"قبعة شتوية مطرزة",price:1800,image:"https://placehold.co/600x600/0a1330/d4a62a?text=Hat"},{id:4,name:"وشاح ناعم بالخيط",price:2200,image:"https://placehold.co/600x600/0a1330/d4a62a?text=Scarf"}];
+const WILAYAS=["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - عين صالح","54 - عين قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"];
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US")+" د.ج";let cart=[],orderLines=[];
+$("#grid").innerHTML=PRODUCTS.map(p=>`<article class="bg-panel rounded-2xl overflow-hidden border border-white/10 flex flex-col"><img src="${p.image}" alt="${p.name}" loading="lazy" class="aspect-square w-full object-cover bg-ink"><div class="p-3 flex flex-col gap-2 flex-1"><h3 class="font-bold">${p.name}</h3><p class="text-gold font-extrabold text-lg">${fmt(p.price)}</p><button class="btn-gold py-2.5 rounded-xl" data-order="${p.id}">اطلب الآن</button><button class="border border-royal text-royal py-2 rounded-xl font-bold" data-add="${p.id}">أضف إلى السلة</button></div></article>`).join("");
+$("#fWilaya").insertAdjacentHTML("beforeend",WILAYAS.map(w=>`<option value="${w}">${w}</option>`).join(""));
+const getP=id=>PRODUCTS.find(p=>p.id===id),open=el=>{el.classList.remove("hidden");el.classList.add("flex");document.body.classList.add("no-scroll")},close=el=>{el.classList.add("hidden");el.classList.remove("flex");document.body.classList.remove("no-scroll")};
+function renderCart(){const count=cart.reduce((s,i)=>s+i.qty,0);$("#cartCount").textContent=count;$("#cartTotal").textContent=fmt(cart.reduce((s,i)=>s+getP(i.id).price*i.qty,0));$("#checkoutBtn").disabled=!count;$("#cartItems").innerHTML=count?cart.map(i=>`<div class="flex items-center justify-between bg-ink rounded-xl p-3"><span>${getP(i.id).name} × ${i.qty}</span><div class="flex gap-2"><button data-dec="${i.id}">−</button><button data-inc="${i.id}">+</button><button data-del="${i.id}">حذف</button></div></div>`).join(""):`<p class="text-center text-gray-400 py-10">السلة فارغة.</p>`}
+function fee(){return DELIVERY_FEE[$('input[name="delivery"]:checked').value]}
+function renderOrder(){const subtotal=orderLines.reduce((s,l)=>s+l.product.price*l.qty,0),shipping=fee();$("#orderSummary").innerHTML=orderLines.map(l=>`<div class="flex justify-between"><span>${l.product.name} × ${l.qty}</span><span>${fmt(l.product.price*l.qty)}</span></div>`).join("")+`<div class="flex justify-between text-gray-400 border-t border-white/10 pt-1"><span>التوصيل</span><span>${fmt(shipping)}</span></div>`;$("#orderTotal").textContent=fmt(subtotal+shipping)}
+function startOrder(lines){orderLines=lines;renderOrder();$("#formError").classList.add("hidden");open($("#orderOverlay"))}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.order)startOrder([{product:getP(+t.dataset.order),qty:1}]);else if(t.dataset.add){const id=+t.dataset.add,item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});renderCart();t.textContent="تمت الإضافة ✓";setTimeout(()=>t.textContent="أضف إلى السلة",1200)}else if(t.dataset.inc||t.dataset.dec){const item=cart.find(x=>x.id===+(t.dataset.inc||t.dataset.dec));if(item)item.qty+=t.dataset.inc?1:-1;cart=cart.filter(x=>x.qty>0);renderCart()}else if(t.dataset.del){cart=cart.filter(x=>x.id!==+t.dataset.del);renderCart()}else if(t.dataset.close)close($("#"+t.dataset.close+"Overlay"));else if(t.id==="cartBtn")open($("#cartOverlay"));else if(t.id==="checkoutBtn"&&cart.length){close($("#cartOverlay"));startOrder(cart.map(i=>({product:getP(i.id),qty:i.qty})))}});
+["#cartOverlay","#orderOverlay","#thankOverlay"].forEach(s=>$(s).addEventListener("click",e=>{if(e.target===e.currentTarget)close(e.currentTarget)}));document.addEventListener("keydown",e=>{if(e.key==="Escape")["#cartOverlay","#orderOverlay","#thankOverlay"].forEach(s=>close($(s)))});document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener("change",renderOrder));
+$("#orderForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("#fName").value.trim(),phone=$("#fPhone").value.trim().replace(/\s/g,""),wilaya=$("#fWilaya").value,commune=$("#fCommune").value.trim(),delivery=$('input[name="delivery"]:checked').value,err=$("#formError");let message="";if(name.length<3)message="اكتب اسمك الكامل.";else if(!/^0[5-7]\d{8}$/.test(phone))message="رقم الهاتف غير صحيح.";else if(!wilaya)message="اختر الولاية.";else if(commune.length<2)message="اكتب اسم البلدية.";if(message){err.textContent=message;err.classList.remove("hidden");return}const subtotal=orderLines.reduce((s,l)=>s+l.product.price*l.qty,0),total=subtotal+DELIVERY_FEE[delivery],btn=$("#submitBtn");err.classList.add("hidden");btn.disabled=true;btn.textContent="جاري إرسال الطلب...";try{const response=await fetch(SHEETDB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:[{date:new Date().toLocaleString("fr-DZ"),name,phone,wilaya,commune,delivery:delivery==="home"?"للمنزل":"للمكتب",products:orderLines.map(l=>`${l.product.name} × ${l.qty}`).join(" | "),price:total,status:"جديد"}]})});if(!response.ok)throw new Error(`SheetDB HTTP ${response.status}`)}catch(error){console.error("Order submission failed:",error);err.textContent="تعذّر تسجيل الطلب. تحقق من رابط SheetDB وصلاحية الجدول ثم أعد المحاولة.";err.classList.remove("hidden");btn.disabled=false;btn.textContent="تأكيد الطلب";return}cart=[];renderCart();$("#orderForm").reset();btn.disabled=false;btn.textContent="تأكيد الطلب";close($("#orderOverlay"));open($("#thankOverlay"))});
 renderCart();
 </script>
 </body>
